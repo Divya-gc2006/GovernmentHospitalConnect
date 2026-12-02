@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero">
+  <div class="container">
+    <h1>{{ t('hero_title') }}</h1>
+    <p>{{ t('hero_sub') }}</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="search-wrap">
+  {% set selected = None %}
+  {% include "_filters.html" %}
+</div>
+
+<a href="{{ url_for('bloodbanks') }}" class="bb-banner mt-4">
+  <span class="bb-ico"><i class="bi bi-droplet-fill"></i></span>
+  <span>
+    <strong>{{ t('bb_cta_t') }}</strong><br>
+    <span>{{ t('bb_cta_p') }}</span>
+  </span>
+  <i class="bi bi-chevron-right ms-auto"></i>
+</a>
+
+<h5 class="mt-4 mb-2">{{ t('quick_search') }}</h5>
+<div class="d-flex flex-wrap gap-2">
+  <a class="chip chip-sos" href="{{ url_for('hospitals', emergency=1) }}"><i class="bi bi-lightning-charge-fill"></i> {{ t('emergency_chip') }}</a>
+  {% for s in ['General Medicine', 'Surgery', 'Paediatrics', 'Gynaecology', 'Orthopaedics', 'Dental', 'Eye', 'ENT'] %}
+    <a class="chip" href="{{ url_for('hospitals', speciality=s) }}">{{ tr(s) }}</a>
+  {% endfor %}
+</div>
+
+<div class="row g-3 mt-3">
+  <div class="col-md-4">
+    <div class="tile">
+      <div class="ico ico-teal"><i class="bi bi-funnel-fill"></i></div>
+      <h5>{{ t('tile1_t') }}</h5>
+      <p>{{ t('tile1_p') }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="tile">
+      <div class="ico ico-sun"><i class="bi bi-clipboard2-pulse-fill"></i></div>
+      <h5>{{ t('tile2_t') }}</h5>
+      <p>{{ t('tile2_p') }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="tile">
+      <div class="ico ico-indigo"><i class="bi bi-signpost-split-fill"></i></div>
+      <h5>{{ t('tile3_t') }}</h5>
+      <p>{{ t('tile3_p') }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

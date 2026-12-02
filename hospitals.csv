@@ -1,0 +1,12 @@
+district,taluk,name,type,address,phone,specialities,facilities,timings,emergency_24x7,ambulance,beds,latitude,longitude
+Hassan,Hassan,HIMS Teaching Hospital,Teaching Hospital,"HIMS Campus, Rangoli Halla, Hassan 573201",,,,Open 24 hours (per Google),,,,13.0059821,76.1029722
+Hassan,Hassan,Sri Chamarajendra Hospital,Government Hospital,"Rangoli Halla, Hassan 573201",+91 81722 62222,,,Open 24 hours (per Google),,,,13.0047884,76.1046134
+Hassan,Sakleshpur,Crawford Government Hospital,Government Hospital,"Bengaluru-Mangaluru Hwy, Sakleshpura 573134",,,,Open 24 hours (per Google),,,,12.9449699,75.7852632
+Hassan,Arsikere,Government Hospital Arsikere,Government Hospital,"Arasikere 573103",,,,,,,,13.3133951,76.2564922
+Hassan,Belur,Government Hospital Belur,Government Hospital,"Vaikunta Street, SH110, Belur 573115",+91 96631 35615,,,Open 24 hours (per Google),,,,13.1645094,75.8650971
+Hassan,Channarayapatna,Government Hospital Channarayapatna,Government Hospital,"Mangalore-Bangalore Hwy, Byrapura 573116",,,,Open 24 hours (per Google),,,,12.9056552,76.3864384
+Hassan,Holenarasipura,Government Hospital Holenarasipura,Government Hospital,"SH 8, Holenarasipura 573211",,,,Open 24 hours (per Google),,,,12.7860466,76.2439984
+Hassan,Alur,Government Hospital Alur,Government Hospital,"Alur 573213",,,,Open 24 hours (per Google),,,,12.9779287,75.989573
+Ramanagara,Ramanagara,Government District Super-Speciality Hospital Ramanagara,District Hospital,"NH275, Vijaya Nagar, Ramanagara 562159",,,,Open 24 hours (per Google),,,,12.7302821,77.2874429
+Ramanagara,Channapatna,Government Hospital Channapatna,Government Hospital,"MG Road, Channapatna 562160",,,,,,,,12.6566073,77.2026762
+Ramanagara,Kanakapura,Government General Hospital Kanakapura,Government Hospital,"Kanakapura 562117",,,,Open 24 hours (per Google),,,,12.5548665,77.4199035

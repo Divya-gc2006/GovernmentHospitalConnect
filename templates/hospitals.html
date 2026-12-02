@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ t('gov_hospitals') }} | {{ t('brand') }}{% endblock %}
+
+{% block hero %}
+<section class="page-head">
+  <div class="container">
+    <h2>{{ t('gov_hospitals') }}</h2>
+    <p>{{ t('found', n=hospitals|length) }}</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="search-wrap">
+  {% include "_filters.html" %}
+</div>
+
+<div class="row g-3 mt-2">
+  {% for h in hospitals %}
+  {% set ty = (h.type or '')|lower %}
+  {% set tcls = 't-district' if 'district' in ty else 't-chc' if ('community' in ty or 'chc' in ty) else 't-phc' if ('primary' in ty or 'phc' in ty) else 't-teach' if 'teach' in ty else 't-taluk' %}
+  {% set sp = h.specialities.split(',') if h.specialities else [] %}
+  {% set dest = (h.latitude ~ ',' ~ h.longitude) if (h.latitude and h.longitude) else ((h.name ~ ', ' ~ h.taluk ~ ', ' ~ h.district ~ ', Karnataka')|urlencode) %}
+  <div class="col-md-6 col-lg-4">
+    <div class="h-card {{ tcls }}">
+      <div class="body">
+        <span class="type-pill">{{ tr(h.type) if h.type else t('default_type') }}</span>
+        <h5 class="mt-2">{{ h.name }}</h5>
+        <div class="loc"><i class="bi bi-geo-alt-fill"></i> {{ t('loc_line', taluk=tr(h.taluk), district=tr(h.district)) }}</div>
+
+        <div class="mb-2">
+          {% if sp %}
+            {% for s in sp[:4] %}<span class="spec">{{ tr(s) }}</span>{% endfor %}
+            {% if sp|length > 4 %}<span class="spec more">{{ t('more', n=sp|length - 4) }}</span>{% endif %}
+          {% else %}
+            <span class="pending">{{ t('verifying') }}</span>
+          {% endif %}
+        </div>
+
+        <div class="loc mb-2"><i class="bi bi-clock-fill"></i> {{ tr(h.timings) if h.timings else t('no_timings') }}</div>
+
+        {% if h.emergency_24x7 %}<span class="flag flag-em"><i class="bi bi-lightning-charge-fill"></i> {{ t('emergency_flag') }}</span>{% endif %}
+        {% if h.ambulance %}<span class="flag flag-amb"><i class="bi bi-truck-front-fill"></i> {{ t('ambulance') }}</span>{% endif %}
+      </div>
+
+      <div class="foot">
+        <a href="{{ url_for('detail', hospital_id=h.id) }}" class="btn btn-soft btn-sm"><i class="bi bi-info-circle-fill"></i> {{ t('details') }}</a>
+        <a target="_blank" rel="noopener" class="btn btn-dir btn-sm"
+           href="https://www.google.com/maps/dir/?api=1&destination={{ dest }}"><i class="bi bi-signpost-2-fill"></i> {{ t('directions') }}</a>
+        {% if h.phone %}
+        <a class="btn btn-soft btn-sm" href="tel:{{ h.phone }}"><i class="bi bi-telephone-fill"></i> {{ t('call') }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="empty">
+      <i class="bi bi-search-heart"></i>
+      <h5 class="mt-2">{{ t('no_results') }}</h5>
+      <p class="mb-0">{{ t('try_again') }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}{{ h.name }} | GovHospital Connect{% endblock %}
+
+{% block hero %}
+<section class="page-head">
+  <div class="container">
+    <a href="javascript:history.back()" class="gh-link ps-0"><i class="bi bi-arrow-left"></i> Back to results</a>
+    <h2 class="mt-2">{{ h.name }}</h2>
+    <p>{{ h.type or 'Government Hospital' }} &middot; {{ h.taluk }} taluk, {{ h.district }} district</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+{% set sp = h.specialities.split(',') if h.specialities else [] %}
+{% set fc = h.facilities.split(',') if h.facilities else [] %}
+
+<div class="row g-4" style="margin-top:-3.2rem; position:relative;">
+  <div class="col-lg-6">
+    <div class="row g-3">
+      <div class="col-12">
+        <div class="info-tile">
+          <div class="k"><i class="bi bi-geo-alt-fill"></i> Address</div>
+          <div class="v">{{ h.address or 'Not available' }}</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="info-tile">
+          <div class="k"><i class="bi bi-telephone-fill"></i> Phone</div>
+          <div class="v">{% if h.phone %}<a href="tel:{{ h.phone }}">{{ h.phone }}</a>{% else %}Not available{% endif %}</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="info-tile">
+          <div class="k"><i class="bi bi-clock-fill"></i> Timings</div>
+          <div class="v">{{ h.timings or 'Not available' }}</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="info-tile">
+          <div class="k"><i class="bi bi-lightning-charge-fill"></i> Emergency</div>
+          <div class="v">{{ 'Yes, 24x7' if h.emergency_24x7 else 'Not confirmed' }}</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="info-tile">
+          <div class="k"><i class="bi bi-truck-front-fill"></i> Ambulance</div>
+          <div class="v">{{ 'Available' if h.ambulance else 'Not confirmed' }}</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="info-tile">
+          <div class="k"><i class="bi bi-hospital-fill"></i> Beds</div>
+          <div class="v">{{ h.beds or 'N/A' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <h5 class="section-title">Specialities</h5>
+    {% if sp %}
+      {% for s in sp %}<span class="spec">{{ s.strip() }}</span>{% endfor %}
+    {% else %}
+      <p class="pending">Speciality details are being verified. Please call the hospital to confirm.</p>
+    {% endif %}
+
+    <h5 class="section-title">Facilities</h5>
+    {% if fc %}
+      {% for f in fc %}<span class="fac">{{ f.strip() }}</span>{% endfor %}
+    {% else %}
+      <p class="pending">Facility details are being verified.</p>
+    {% endif %}
+  </div>
+
+  <div class="col-lg-6">
+    {% if h.latitude and h.longitude %}
+    <iframe class="map-frame" loading="lazy" title="Map of {{ h.name }}"
+      src="https://maps.google.com/maps?q={{ h.latitude }},{{ h.longitude }}&z=15&output=embed"></iframe>
+    <div class="d-flex gap-2 mt-3 flex-wrap">
+      <a target="_blank" rel="noopener" class="btn btn-dir flex-fill py-2"
+         href="https://www.google.com/maps/dir/?api=1&destination={{ h.latitude }},{{ h.longitude }}">
+         <i class="bi bi-signpost-2-fill"></i> Get directions</a>
+      {% if h.phone %}
+      <a class="btn btn-brand flex-fill py-2" href="tel:{{ h.phone }}"><i class="bi bi-telephone-fill"></i> Call hospital</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

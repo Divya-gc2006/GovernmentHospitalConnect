@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}{{ t('blood_banks') }} | {{ t('brand') }}{% endblock %}
+
+{% block hero %}
+<section class="page-head">
+  <div class="container">
+    <h2><i class="bi bi-droplet-fill"></i> {{ t('blood_banks') }}</h2>
+    <p>{{ t('bb_found', n=banks|length) }}</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="search-wrap">
+  <form method="get" action="{{ url_for('bloodbanks') }}" class="search-card">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label" for="district"><i class="bi bi-geo-alt-fill"></i> {{ t('district') }}</label>
+        <select name="district" id="district" class="form-select">
+          <option value="">{{ t('all_districts') }}</option>
+          {% for d in districts %}
+            <option value="{{ d.id }}" {% if selected.district == d.id %}selected{% endif %}>{{ tr(d.name) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="taluk"><i class="bi bi-pin-map-fill"></i> {{ t('taluk') }}</label>
+        <select name="taluk" id="taluk" class="form-select"
+                data-all="{{ t('all_taluks') }}"
+                data-selected="{{ selected.taluk if selected.taluk else '' }}">
+          <option value="">{{ t('all_taluks') }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="btype"><i class="bi bi-building"></i> {{ t('blood_type') }}</label>
+        <select name="btype" id="btype" class="form-select">
+          <option value="">{{ t('all_types') }}</option>
+          {% for ty in types %}
+            <option value="{{ ty }}" {% if selected.btype == ty %}selected{% endif %}>{{ tr(ty) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="q"><i class="bi bi-search"></i> {{ t('bb_name') }}</label>
+        <input type="text" name="q" id="q" class="form-control" value="{{ selected.q }}">
+      </div>
+      <div class="col-12 text-end">
+        <button class="btn btn-brand"><i class="bi bi-search"></i> {{ t('find_bb') }}</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="note-bar mt-3">
+  <i class="bi bi-info-circle-fill"></i>
+  <span>{{ t('bb_note') }}
+    <a href="https://eraktkosh.mohfw.gov.in" target="_blank" rel="noopener">{{ t('bb_live') }}</a></span>
+</div>
+
+<div class="row g-3 mt-1">
+  {% for b in banks %}
+  {% set comps = b.components.split(',') if b.components else [] %}
+  {% set dest = (b.latitude ~ ',' ~ b.longitude) if (b.latitude and b.longitude) else ((b.name ~ ', ' ~ b.taluk ~ ', ' ~ b.district ~ ', Karnataka')|urlencode) %}
+  <div class="col-md-6 col-lg-4">
+    <div class="h-card t-bb">
+      <div class="body">
+        <span class="type-pill">{{ tr(b.type) if b.type else t('default_bb_type') }}</span>
+        <h5 class="mt-2">{{ b.name }}</h5>
+        {% if b.attached_hospital %}
+          <div class="loc"><i class="bi bi-hospital-fill"></i> {{ t('attached', name=b.attached_hospital) }}</div>
+        {% endif %}
+        <div class="loc"><i class="bi bi-geo-alt-fill"></i> {{ t('loc_line', taluk=tr(b.taluk), district=tr(b.district)) }}</div>
+
+        {% if comps %}
+        <div class="mb-2">
+          {% for c in comps %}<span class="spec comp">{{ tr(c) }}</span>{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="loc mb-2"><i class="bi bi-clock-fill"></i>
+          {% if b.open_24x7 %}{{ t('open_247') }}{% else %}{{ tr(b.timings) if b.timings else t('no_timings') }}{% endif %}
+        </div>
+        {% if b.address %}<div class="loc"><i class="bi bi-signpost-fill"></i> {{ b.address }}</div>{% endif %}
+      </div>
+
+      <div class="foot">
+        {% if b.phone %}
+        <a class="btn btn-sos-card btn-sm" href="tel:{{ b.phone }}"><i class="bi bi-telephone-fill"></i> {{ t('call') }}</a>
+        {% endif %}
+        <a target="_blank" rel="noopener" class="btn btn-dir btn-sm"
+           href="https://www.google.com/maps/dir/?api=1&destination={{ dest }}"><i class="bi bi-signpost-2-fill"></i> {{ t('directions') }}</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="empty">
+      <i class="bi bi-droplet"></i>
+      <h5 class="mt-2">{{ t('bb_none') }}</h5>
+      <p class="mb-0">{{ t('try_again') }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
